@@ -239,7 +239,7 @@ public:
 #ifndef NO_WIFI_PAGE
 
 const char wwifiPrefPageTemplate[] PROGMEM =
-#include "../assets/wwifiPrefPage.rawlit.html"
+#include "assets/wwifiPrefPage.rawlit.html"
     ;
 
 #endif

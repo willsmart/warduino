@@ -1,0 +1,157 @@
+R"rawliteral(
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Set divice wifi networks</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+      value="%pref:viewport"
+      content="width=device-width, initial-scale=1%"
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      html {
+        font-family: Arial;
+        display: inline-block;
+        text-align: center;
+      }
+      p {
+        font-size: 3rem;
+      }
+      body {
+        max-width: 600px;
+        margin: 0px auto;
+        padding-bottom: 25px;
+      }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 120px;
+        height: 68px;
+      }
+      .switch input {
+        display: none;
+      }
+      .slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        border-radius: 6px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 52px;
+        width: 52px;
+        left: 8px;
+        bottom: 8px;
+        background-color: #fff;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
+        border-radius: 3px;
+      }
+      input:checked + .slider {
+        background-color: #b30000;
+      }
+      input:checked + .slider:before {
+        -webkit-transform: translateX(52px);
+        -ms-transform: translateX(52px);
+        transform: translateX(52px);
+      }
+      #recentir {
+        white-space: pre-wrap;
+        text-align: justify;
+        max-height: 40em;
+        position: relative;
+        overflow-y: scroll;
+        padding: 16px;
+        border: solid 1px #bbb;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <label for="ssid-01-name">SSID 1: </label>
+      <input type="text" name="ssid-01-name" value="%pref:ssid-01-name%" />
+      <input type="text" name="ssid-01-pw" value="%redactedpref:ssid-01-pw%" />
+      <br />
+      <label for="ssid-02-name">SSID 2: </label>
+      <input type="text" name="ssid-02-name" value="%pref:ssid-02-name%" />
+      <input type="text" name="ssid-02-pw" value="%redactedpref:ssid-02-pw%" />
+      <br />
+      <label for="ssid-03-name">SSID 3: </label>
+      <input type="text" name="ssid-03-name" value="%pref:ssid-03-name%" />
+      <input type="text" name="ssid-03-pw" value="%redactedpref:ssid-03-pw%" />
+      <br />
+      <label for="ssid-04-name">SSID 4: </label>
+      <input type="text" name="ssid-04-name" value="%pref:ssid-04-name%" />
+      <input type="text" name="ssid-04-pw" value="%redactedpref:ssid-04-pw%" />
+      <br />
+      <label for="ssid-05-name">SSID 5: </label>
+      <input type="text" name="ssid-05-name" value="%pref:ssid-05-name%" />
+      <input type="text" name="ssid-05-pw" value="%redactedpref:ssid-05-pw%" />
+      <br />
+      <label for="ssid-06-name">SSID 6: </label>
+      <input type="text" name="ssid-06-name" value="%pref:ssid-06-name%" />
+      <input type="text" name="ssid-06-pw" value="%redactedpref:ssid-06-pw%" />
+      <br />
+      <label for="ssid-07-name">SSID 7: </label>
+      <input type="text" name="ssid-07-name" value="%pref:ssid-07-name%" />
+      <input type="text" name="ssid-07-pw" value="%redactedpref:ssid-07-pw%" />
+      <br />
+      <label for="ssid-08-name">SSID 8: </label>
+      <input type="text" name="ssid-08-name" value="%pref:ssid-08-name%" />
+      <input type="text" name="ssid-08-pw" value="%redactedpref:ssid-08-pw%" />
+      <br />
+      <label for="ssid-09-name">SSID 9: </label>
+      <input type="text" name="ssid-09-name" value="%pref:ssid-09-name%" />
+      <input type="text" name="ssid-09-pw" value="%redactedpref:ssid-09-pw%" />
+      <br />
+      <label for="ssid-10-name">SSID 10: </label>
+      <input type="text" name="ssid-10-name" value="%pref:ssid-10-name%" />
+      <input type="text" name="ssid-10-pw" value="%redactedpref:ssid-10-pw%" />
+      <br />
+    </form>
+    <script>
+      var prefName = "";
+      document.addEventListener("change", (e) => {
+        const { target } = e;
+        if (!target.matches("input[name][value]")) return;
+        const { name, value } = target;
+        e.preventDefault();
+        e.stopPropagation();
+        sendPrefUpdate({ name, value });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const { target, key } = e;
+        if (key != "Enter" || !target.matches("input[name][value]")) return;
+        const { name, value } = target;
+        e.preventDefault();
+        e.stopPropagation();
+        sendPrefUpdate({ name, value });
+      });
+
+      function sendPrefUpdate(args, reloadAfter = false) {
+        const xhr = new XMLHttpRequest();
+        xhr.open(
+          "PUT",
+          `/pref?${new URLSearchParams(args ?? {}).toString()}`,
+          true
+        );
+        if (reloadAfter)
+          xhr.onreadystatechange = () => {
+            if (xhr.readyState == 4) window.location.reload();
+          };
+        xhr.send();
+      }
+    </script>
+  </body>
+</html>
+
+)rawliteral"
